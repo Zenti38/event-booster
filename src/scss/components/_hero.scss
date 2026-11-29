@@ -1,11 +1,56 @@
+//Variables
+$mainColor: #DC56C5;
+$mainFont: montserrat;
+//phone
+$heroP-padding-top: 78px;
+$heroP-padding-bottom: 112px;
+
+$heroP-title-fontSize: 18px;
+$heroP-title-size: 212px;
+$heroP-title-margin-bottom: 25px;
+
+$heroP-searchInputs-width: 240px;
+$heroP-searchInputs-height: 40px;
+$heroP-searchInputs-padding-left:30px;
+$heroP-searchInputs-padding-right:35px;
+$heroP-searchInputs-border-radius:20px;
+$heroP-searchInputs-font-size:16px;
+$heroP-searchInputs-color: aliceblue;
+$heroP-searchInputs-bgColor: rgba(255, 255, 255, 0.2);
+$heroP-searchInputs-filter: 10px; 
+
+//tablet
+$heroT-padding-bottom:183px;
+$heroT-padding-top: 40px;
+
+$heroT-title-fontSize: 30px;
+$heroT-title-size: 353px;
+$heroT-title-margin-bottom:27px;
+//laptop
+
+
+
+$heroL-title-fontSize: 50px;
+$heroL-title-size: 588px;
+$heroL-title-margin-bottom: 52px;
+
+
+
+//BiiiigEcran
+$heroBiiigE_padding-bottom: 290px;
+
+
+//Code
+
+
 .hero {
     //phone
     background-image: url("/imgs/phone/x1/hero.webp");
     background-size: cover;
     background-repeat: no-repeat;
 
-    padding-top:78px;
-    padding-bottom: 112px;
+    padding-top:$heroP-padding-top;
+    padding-bottom: $heroP-padding-bottom;
 
     @media(min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
     background-image: url("/imgs/phone/x2/hero.webp");
@@ -17,8 +62,8 @@
 
     @media screen and (min-width: 767px) {
     background-image: url("/imgs/tablet/x1/hero.webp");
-    padding-top: 40px;
-    padding-bottom:183px;
+    padding-top: $heroT-padding-top;
+    padding-bottom:$heroT-padding-bottom;
 
      @media (min-device-pixel-ratio: 2),(min-resolution:192dpi) {
         background-image: url("/imgs/tablet/x2/hero.webp");
@@ -44,7 +89,7 @@
 
     @media screen and (min-width: 1910px) {
     background-image: url("/imgs/laptop/x1/hero.webp");
-    padding-bottom:290px;
+    padding-bottom:$heroBiiigE_padding-bottom;
 
     @media (min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
     background-image: url("/imgs/laptop/x2/hero.webp");
@@ -58,24 +103,24 @@
 
 .hero_title {
     //phone
-    font-size: 18px;
-    color: #DC56C5;
+    font-size: $heroP-title-fontSize;
+    color: $mainColor;
     text-align: center;
-    font-family:montserrat;
+    font-family:$mainFont;
 
-    margin-bottom: 25px;
-    width: 212px;
+    margin-bottom: $heroP-title-margin-bottom;
+    width: $heroP-title-size;
     
     @media screen and (min-width: 767px) {
-    margin-bottom: 27px;
-    font-size: 30px;
-    width: 353px;
+    margin-bottom: $heroT-title-margin-bottom;
+    font-size: $heroT-title-fontSize;
+    width: $heroT-title-size;
     }
 
     @media screen and (min-width: 1199px) {
-    font-size:50px;
-    margin-bottom: 52px;
-    width: 588px;
+    font-size:$heroL-title-fontSize;
+    margin-bottom: $heroL-title-margin-bottom;
+    width: $heroL-title-size;
     }
 }
 
@@ -85,22 +130,24 @@
 
 .hero_form_input {
     //phone
-    width: 240px;
-    height: 40px;
-    padding-left: 30px;
-    padding-right: 35px;
+    width:$heroP-searchInputs-width;
+    height: $heroP-searchInputs-height;
+    padding-left: $heroP-searchInputs-padding-left;
+    padding-right: $heroP-searchInputs-padding-right;
 
-    border-radius: 20px;
+    border-radius: $heroP-searchInputs-border-radius;
     border-style: none;
 
-    font-size: 16px;
-    color: aliceblue;
+    font-size: $heroP-searchInputs-font-size;
+    color: $heroP-searchInputs-color;
 
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
+    background: $heroP-searchInputs-bgColor;
+    backdrop-filter: blur($heroP-searchInputs-filter);
 
-    font-family: montserrat;
+    font-family: $mainFont;
 }
+
+
 
 .hero_form_input::placeholder {
     color: #939393;
@@ -118,8 +165,17 @@
     @media screen and (min-width: 768px) {
     margin-right: 30px;
     }
-
 }
+
+// #hero_form_divForName::after {
+//     content: "";
+//     width: 0px;
+//     height: 1px;
+//     position: absolute;
+//     bottom: 0;
+//     left: 30px;
+//     background-color: red;
+// }
 
 #hero_form_name {
     margin-bottom: 25px;
@@ -147,3 +203,4 @@
 
     transform: translate(-50%, -50%);
 }
+
