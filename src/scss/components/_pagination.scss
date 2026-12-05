@@ -1,0 +1,18 @@
+#pagination_pages_list {
+    display: flex;
+    gap: 5px;
+
+    font-family: montserrat;
+}
+
+#pagination_pages_list > button {
+    font-size: 14px;
+    padding: 7px 12px 7px 12px;
+
+    background-color: transparent;
+    color: white;
+}
+
+#pagination_pages_list > button:hover {
+    cursor: pointer;
+}
