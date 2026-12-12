@@ -20,6 +20,12 @@
     color: white;
 }
 
-.pagination_pages_list > button:hover {
+.pagination_pages_list > li:hover {
     cursor: pointer;
+}
+
+.pagination_pages_list > span {
+    color: white;
+    display: flex;
+    align-items: center;
 }
