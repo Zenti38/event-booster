@@ -46,7 +46,7 @@ $heroBiiigE_padding-bottom: 290px;
 .hero {
     //phone
     background-image: url("/imgs/phone/x1/hero.webp");
-    background-size: cover;
+    background-size: contain;
     background-repeat: no-repeat;
 
     padding-top:$heroP-padding-top;

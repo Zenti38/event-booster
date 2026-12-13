@@ -1,5 +1,5 @@
 const pagination_pages_list = document.querySelector(".pagination_pages_list");
-const con_API = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${import.meta.env.VITE_apikey}`
+export const con_API = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${import.meta.env.VITE_apikey}`;
 
 const limit = 1000;
 const paginLimit = 5;
