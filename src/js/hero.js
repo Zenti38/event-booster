@@ -17,19 +17,33 @@ async function concertAPI_get() {
 }
 
 hero_form_country.addEventListener("input", throttle(e => {
-    let info = e.target.value
-    console.log(info);
+    let info = e.target.value.toLowerCase()
+    optionRender(countries, info)
 }, 1000));
 
-function optionRender(massive) {
-    const markup = massive.map(({countryCode, name}) => {
+function optionRender(massive, info) {
+    const markup = massive.filter((country) => {
+        return country.name.toLowerCase().includes(info);
+    }).map(({countryCode, name}) => {
         return `<p class="hero_form_select_countries-item" id="${countryCode}">${name}</p>`
     }).join(" ")
 
-    hero_form_select_countries.insertAdjacentHTML("beforeend", markup)
+    hero_form_select_countries.innerHTML = markup
 };
 
-optionRender(countries)
+optionRender(countries, "")
 
 concertAPI_get()
 
+
+
+hero_form_Country.addEventListener("focus", (e) => {
+    hero_form_select_countries.style.display = "block"
+});
+
+hero_form_Country.addEventListener("blur", (e) => {
+    hero_form_select_countries.style.display = "none"
+})
+
+//Добавити анімацію на свг
+//Доробити Пошук

@@ -18,7 +18,7 @@ $heroP-searchInputs-font-size:16px;
 $heroP-searchInputs-color: aliceblue;
 $heroP-searchInputs-bgColor: rgba(255, 255, 255, 0.2);
 $heroP-searchInputs-filter: 10px; 
-
+$heroP-searchInputs-bgColor-hover: rgba(255, 255, 255, 0.137);
 //tablet
 $heroT-padding-bottom:183px;
 $heroT-padding-top: 40px;
@@ -166,17 +166,6 @@ $heroBiiigE_padding-bottom: 290px;
     margin-right: 30px;
     }
 }
-
-// #hero_form_divForName::after {
-//     content: "";
-//     width: 0px;
-//     height: 1px;
-//     position: absolute;
-//     bottom: 0;
-//     left: 30px;
-//     background-color: red;
-// }
-
 #hero_form_name {
     margin-bottom: 25px;
     @media screen and (min-width: 768px) {
@@ -204,3 +193,32 @@ $heroBiiigE_padding-bottom: 290px;
     transform: translate(-50%, -50%);
 }
 
+
+#hero_form_select-countries {
+    position:absolute;
+
+    top: 30px;
+    right: 0px;
+    
+    border-top-right-radius:10px ;
+    border-top-left-radius:10px ;
+    border-bottom-right-radius:10px ;
+    border-bottom-left-radius:10px ;
+
+    overflow-y: scroll;
+
+    display: none;
+
+    height: 115px;
+    width: 100%;
+}
+
+.hero_form_select_countries-item {
+    padding: 5px 0px 5px 0px;
+    background-color:$heroP-searchInputs-bgColor;
+    backdrop-filter: blur($heroP-searchInputs-filter);
+}
+
+.hero_form_select_countries-item:hover {
+    background-color: $heroP-searchInputs-bgColor-hover;
+}
