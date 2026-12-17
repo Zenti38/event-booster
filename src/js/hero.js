@@ -8,6 +8,7 @@ const hero_form_country = document.querySelector("#hero_form_Country");
 
 const hero_form_select_countries = document.querySelector("#hero_form_select-countries");
 
+const hero_form_select = document.querySelector("#hero_form-select") 
 
 async function concertAPI_get() {
     const response = await fetch(`${con_API}`);
@@ -31,18 +32,61 @@ function optionRender(massive, info) {
     hero_form_select_countries.innerHTML = markup
 };
 
+hero_form_select_countries.addEventListener("click", (e) => {
+     if(!e.target.classList.contains("hero_form_select_countries-item")) {
+        return
+    }
+    const id = e.target.id
+    researchDemande(id)
+})
+
 optionRender(countries, "")
 
 concertAPI_get()
 
+async function researchDemande(code = "") {
+    try {
+        const response = await fetch(`${con_API}&countryCode=${code}`);
 
+        const data = await response.json()
+        console.log(data);
+        return data
+    } catch (error) {
+        throw new Error(error.status)
+    }
+}
+
+async function researchDemande_name(name) {
+    try {
+        const response = await fetch(`${con_API}&keyword=${name}`);
+
+    const data = await response.json();
+    console.log(data);
+    return data
+    } catch (error) {
+        throw new Error(error.status);
+    }
+}
+
+hero_form_name.addEventListener("input", throttle(e => {
+    if(e.target.value === "" || e.target.value.length < 2) {
+        return
+    };
+
+    const value = e.target.value;
+    researchDemande_name(value)
+    
+
+}, 1000));
 
 hero_form_Country.addEventListener("focus", (e) => {
     hero_form_select_countries.style.display = "block"
 });
 
 hero_form_Country.addEventListener("blur", (e) => {
-    hero_form_select_countries.style.display = "none"
+    setTimeout((e) => {
+        hero_form_select_countries.style.display = "none"
+    }, 100)
 })
 
 //Добавити анімацію на свг
