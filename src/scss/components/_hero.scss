@@ -191,8 +191,10 @@ $heroBiiigE_padding-bottom: 290px;
     right: 5%;
 
     transform: translate(-50%, -50%);
-}
+    
 
+    transition:rotate 200ms linear;
+}
 
 #hero_form_select-countries {
     position:absolute;

@@ -66,11 +66,11 @@ async function renderPagination(currentPage = 1) {
 
 renderPagination()
 
-// pagination_pages_list.addEventListener("click", (e) => {
-//     if(!e.target.classList.contains("ppl_page")) {
-//         return
-//     }
+pagination_pages_list.addEventListener("click", (e) => {
+    if(!e.target.classList.contains("ppl_page")) {
+        return
+    }
 
-//     let page = e.target.textContent;
-//     renderPagination(Number(page))
-// })
+    let page = e.target.textContent;
+    renderPagination(Number(page))
+})

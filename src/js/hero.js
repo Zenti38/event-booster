@@ -11,7 +11,9 @@ const hero_form_country = document.querySelector("#hero_form_Country");
 
 const hero_form_select_countries = document.querySelector("#hero_form_select-countries");
 
-const hero_form_select = document.querySelector("#hero_form-select") 
+const hero_form_select = document.querySelector("#hero_form-select");
+
+const hero_form_arrow_bottom = document.querySelector("#hero_form_arrow_bottom");
 
 async function concertAPI_get() {
     const response = await fetch(`${con_API}`);
@@ -133,12 +135,21 @@ hero_form_name.addEventListener("input", throttle(e => {
 }, 1000));
 
 hero_form_Country.addEventListener("focus", (e) => {
-    hero_form_select_countries.style.display = "block"
+    hero_form_select_countries.style.display = "block";
+    hero_form_arrow_bottom.style.top = -25 + "%";
+    hero_form_arrow_bottom.style.right = 9 + "%";
+    hero_form_arrow_bottom.style.rotate = 180+ "deg";
+    
 });
 
 hero_form_Country.addEventListener("blur", (e) => {
     setTimeout((e) => {
-        hero_form_select_countries.style.display = "none"
+        hero_form_select_countries.style.display = "none";
+        hero_form_arrow_bottom.style.top = 50 + "%";
+        hero_form_arrow_bottom.style.right = 5+ "%";
+        hero_form_arrow_bottom.style.rotate = 0+ "deg";
+
+
     }, 100)
 })
 
