@@ -2,6 +2,9 @@ import {con_API} from "../js/pagination.js";
 import throttle from 'lodash/throttle';
 
 import countries from "../data/ticketmaster_countries.json"
+
+import {limit, paginLimit, pagination_pages_list} from "../js/pagination.js"
+import {createDots, createPages} from "../js/pagination.js"
 const hero_form_name = document.querySelector("#hero_form_name");
 
 const hero_form_country = document.querySelector("#hero_form_Country");
@@ -37,7 +40,9 @@ hero_form_select_countries.addEventListener("click", (e) => {
         return
     }
     const id = e.target.id
-    researchDemande(id)
+    researchDemande(id).then((result) => {
+        renderPagination_hero(1,result)
+    })
 })
 
 optionRender(countries, "")
@@ -68,13 +73,61 @@ async function researchDemande_name(name) {
     }
 }
 
+
+
+async function renderPagination_hero(currentPage = 1, callback) {
+    
+        //Перевірка на те щоб ліміт не міг привищувати максимальну кількість сторінок
+        const last = Math.min(callback.page.totalPages, Math.floor(limit/callback.page.size));
+
+        //Перевіряє чи кінець пагінації не перевіщує кількість сторінок, та шукає його
+        let end = Math.min(last, Math.max(paginLimit, currentPage + 2));
+        //Шукає початковий елемент в пагінації. Якщо кінець змінюється, початок збільшується на 1
+        let start = Math.max(1, end - paginLimit + 1);
+
+        pagination_pages_list.innerHTML = "";
+        
+        if(start > 1) {
+            pagination_pages_list.append(createPages(1, currentPage));
+
+            if(start > 2) {
+                pagination_pages_list.append(createDots());
+            };
+        };
+
+        for(let i = start; i <= end; i++) {
+            pagination_pages_list.append(createPages(i, currentPage));
+        }
+
+        if(end < last) {
+            if(end < last - 1) {
+                pagination_pages_list.append(createDots())
+            }
+            pagination_pages_list.append(createPages(last, currentPage))
+        }
+        console.log(callback);
+    }
+
+
+//     pagination_pages_list.addEventListener("click", (e) => {
+//     if(!e.target.classList.contains("ppl_page")) {
+//         return
+//     }
+
+//     let page = e.target.textContent;
+//     renderPagination_hero(Number(page, ""))
+// })
+
+
 hero_form_name.addEventListener("input", throttle(e => {
     if(e.target.value === "" || e.target.value.length < 2) {
         return
     };
 
     const value = e.target.value;
-    researchDemande_name(value)
+    researchDemande_name(value).then((result) => {
+        renderPagination_hero(1,result)
+    })
     
 
 }, 1000));
