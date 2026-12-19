@@ -1,5 +1,228 @@
-// .divchyk {
-//   background-color: red;
-//   width: 200px;
-//   height: 200px;
-// }
+$modal-color-background: #fff2fd;
+$modal-color-backdrop: rgba(0, 0, 0, 0.75);
+$modal-color-accent: #dc56c5;
+$modal-color-primary: #4c00fe;
+$modal-color-text: #0e0e0e;
+$modal-color-white: #fff;
+
+$modal-width: 272px;
+$modal-height: 915px;
+$modal-radius: 150px 0;
+$modal-image-size: 102px;
+$modal-content-padding: 14px;
+$modal-close-size: 16px;
+$modal-button-width: 145px;
+$modal-author-button-width: 230px;
+$modal-button-height: 40px;
+$modal-mobile-gutter: 16px;
+$modal-content-bottom-space: 103px;
+$modal-section-gap: 10px;
+$modal-close-inset: 24px;
+$modal-image-top-gap: 51px;
+$modal-image-section-gap: 18px;
+$modal-heading-gap: 5px;
+$modal-paragraph-gap: 2px;
+$modal-ticket-gap: 18px;
+$modal-button-gap: 10px;
+$modal-author-gap: 25px;
+$modal-button-radius: 5px;
+$modal-button-border-width: 1px;
+$modal-button-padding: 8px 12px;
+$modal-heading-size: 20px;
+$modal-body-size: 16px;
+$modal-heading-weight: 600;
+$modal-body-weight: 400;
+$modal-button-weight: 500;
+$modal-font-family: montserrat, sans-serif;
+$modal-transition-duration: 180ms;
+$modal-z-index: 1000;
+
+.backdrop {
+  position: fixed;
+  z-index: $modal-z-index;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: $modal-mobile-gutter;
+  background-color: $modal-color-backdrop;
+}
+
+.backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  position: relative;
+  width: min($modal-width, 100%);
+  height: min($modal-height, calc(100vh - #{$modal-mobile-gutter * 2}));
+  max-height: calc(100vh - #{$modal-mobile-gutter * 2});
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px $modal-content-padding $modal-content-bottom-space;
+  border-radius: $modal-radius;
+  background-color: $modal-color-background;
+  color: $modal-color-text;
+  font-family: $modal-font-family;
+  text-align: center;
+  scrollbar-width: thin;
+}
+
+.modal [hidden] {
+  display: none;
+}
+
+.modal-exit {
+  position: absolute;
+  top: $modal-close-inset;
+  right: $modal-close-inset;
+  display: grid;
+  width: $modal-close-size;
+  height: $modal-close-size;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $modal-color-primary;
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+}
+
+.modal-logo {
+  display: block;
+  width: $modal-image-size;
+  height: $modal-image-size;
+  margin: $modal-image-top-gap auto 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.modal-logo + .modal-section {
+  margin-top: $modal-image-section-gap;
+}
+
+.modal-section + .modal-section {
+  margin-top: $modal-section-gap;
+}
+
+.modal-title {
+  margin: 0 0 $modal-heading-gap;
+  color: $modal-color-accent;
+  font-family: $modal-font-family;
+  font-size: $modal-heading-size;
+  font-weight: $modal-heading-weight;
+  line-height: 1.2;
+}
+
+.modal-text,
+.modal-text-price {
+  margin: 0;
+  color: $modal-color-text;
+  font-family: $modal-font-family;
+  font-size: $modal-body-size;
+  font-weight: $modal-body-weight;
+  line-height: 1.25;
+}
+
+.modal-text + .modal-text {
+  margin-top: $modal-paragraph-gap;
+}
+
+.modal-description .modal-text + .modal-text {
+  margin-top: 0;
+}
+
+.modal-ticket-item + .modal-ticket-item {
+  margin-top: $modal-ticket-gap;
+}
+
+.modal-ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.modal-ticket-svg {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.modal-ticket-row .modal-text-price {
+  text-align: left;
+}
+
+.modal-button {
+  display: flex;
+  width: min($modal-button-width, 100%);
+  min-height: $modal-button-height;
+  align-items: center;
+  justify-content: center;
+  margin: $modal-button-gap auto 0;
+  padding: $modal-button-padding;
+  border: $modal-button-border-width solid $modal-color-primary;
+  border-radius: $modal-button-radius;
+  background-color: $modal-color-primary;
+  color: $modal-color-white;
+  font-family: $modal-font-family;
+  font-size: $modal-body-size;
+  font-weight: $modal-button-weight;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color $modal-transition-duration ease,
+    color $modal-transition-duration ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: transparent;
+    color: $modal-color-primary;
+  }
+
+  &--outline {
+    width: min($modal-author-button-width, 100%);
+    margin-top: $modal-author-gap;
+    background-color: transparent;
+    color: $modal-color-primary;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $modal-color-primary;
+      color: $modal-color-white;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+  .modal {
+    height: min($modal-height, calc(100dvh - #{$modal-mobile-gutter * 2}));
+    max-height: calc(100dvh - #{$modal-mobile-gutter * 2});
+  }
+}

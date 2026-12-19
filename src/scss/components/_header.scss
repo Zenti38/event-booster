@@ -1,0 +1,26 @@
+.site-header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.site-header__logo {
+  display: block;
+  width: 107px;
+
+  @media screen and (min-width: 768px) {
+    width: 180px;
+  }
+
+  @media screen and (min-width: 1200px) {
+    width: 239px;
+  }
+}
+
+.site-header__logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}

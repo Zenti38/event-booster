@@ -1,0 +1,131 @@
+$event-accent: #dc56c5;
+$event-white: #ffffff;
+$event-muted: #939393;
+$event-font: montserrat, sans-serif;
+
+.events {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+
+  @media screen and (min-width: 768px) {
+    margin-top: -40px;
+  }
+
+  @media screen and (min-width: 1200px) {
+    margin-top: -59px;
+  }
+}
+
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 128px));
+  justify-content: space-between;
+  row-gap: 28px;
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: repeat(3, 196px);
+    justify-content: space-between;
+    row-gap: 48px;
+  }
+
+  @media screen and (min-width: 1200px) {
+    grid-template-columns: repeat(4, 196px);
+    column-gap: 54px;
+    row-gap: 50px;
+  }
+}
+
+.event-card-item,
+.event-card {
+  min-width: 0;
+}
+
+.event-card {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  font-family: $event-font;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -10px;
+  right: -10px;
+  width: 109px;
+  height: 101px;
+  border: 1px solid rgba(220, 86, 197, 0.3);
+  border-radius: 50px 0;
+
+  @media screen and (min-width: 768px) {
+    top: -13px;
+    right: -13px;
+    width: 120px;
+    height: 112px;
+  }
+}
+
+.event-card__button {
+  display: block;
+  width: 100%;
+  height: 151px;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50px 0;
+  background: transparent;
+  cursor: pointer;
+
+  @media screen and (min-width: 768px) {
+    height: 227px;
+  }
+}
+
+.evenet-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50px 0;
+  object-fit: cover;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.event-card__button:hover .evenet-photo,
+.event-card__button:focus-visible .evenet-photo {
+  transform: scale(1.025);
+  filter: brightness(1.08);
+}
+
+.event-name {
+  color: $event-accent;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.event-date {
+  margin-top: 5px;
+  color: $event-white;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+}
+
+.event-place {
+  margin-top: 5px;
+  color: $event-white;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.events-state {
+  grid-column: 1 / -1;
+  min-height: 200px;
+  color: $event-white;
+  font-family: $event-font;
+  font-size: 16px;
+  text-align: center;
+}

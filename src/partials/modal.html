@@ -1,1 +1,62 @@
-<!-- <div class="divchyk"></div> -->
+<div class="backdrop" data-modal-backdrop aria-hidden="true" hidden>
+  <section
+    class="modal"
+    data-modal-dialog
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="event-modal-title"
+    tabindex="-1"
+  >
+    <button class="modal-exit" type="button" data-modal-close aria-label="Close event details">
+      <svg aria-hidden="true" focusable="false">
+        <use href="/svg/symbol-defs.svg#icon-close"></use>
+      </svg>
+    </button>
+
+    <h1 class="visually-hidden" id="event-modal-title" data-modal-title>Event details</h1>
+    <img class="modal-logo" data-modal-image src="/imgs/Rectangle%208.png" alt="" />
+
+    <section class="modal-section" data-modal-section="info" hidden>
+      <h2 class="modal-title">INFO</h2>
+      <div class="modal-description" data-modal-description></div>
+    </section>
+
+    <section class="modal-section" data-modal-section="when" hidden>
+      <h2 class="modal-title">WHEN</h2>
+      <p class="modal-text" data-modal-date></p>
+      <p class="modal-text" data-modal-time></p>
+    </section>
+
+    <section class="modal-section" data-modal-section="where" hidden>
+      <h2 class="modal-title">WHERE</h2>
+      <p class="modal-text" data-modal-location></p>
+      <p class="modal-text" data-modal-venue></p>
+    </section>
+
+    <section class="modal-section" data-modal-section="who" hidden>
+      <h2 class="modal-title">WHO</h2>
+      <p class="modal-text" data-modal-performers></p>
+    </section>
+
+    <section class="modal-section" data-modal-section="prices" hidden>
+      <h2 class="modal-title">PRICES</h2>
+      <div class="modal-ticket-list" data-modal-tickets></div>
+    </section>
+
+    <template data-modal-ticket-template>
+      <div class="modal-ticket-item">
+        <div class="modal-ticket-row">
+          <svg class="modal-ticket-svg" aria-hidden="true" focusable="false">
+            <use href="/svg/symbol-defs.svg#icon-ticket1"></use>
+          </svg>
+          <p class="modal-text-price" data-modal-ticket-label></p>
+        </div>
+        <a class="modal-button" href="#" data-modal-ticket-link>BUY TICKETS</a>
+      </div>
+    </template>
+
+    <a class="modal-button modal-button--outline" data-modal-author-link hidden>
+      MORE FROM THIS AUTHOR
+    </a>
+  </section>
+</div>
