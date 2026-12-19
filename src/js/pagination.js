@@ -1,68 +1,108 @@
-export const pagination_pages_list = document.querySelector(".pagination_pages_list");
+import { renderEvents, renderEventLoading, renderEventError } from './events.js';
+
+export const pagination_pages_list = document.querySelector('.pagination_pages_list');
 export const con_API = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${import.meta.env.VITE_apikey}`;
 
 export const limit = 1000;
 export const paginLimit = 5;
 
-export function createDots() {
-  const dots = document.createElement("span");
-  dots.classList.add("ppl_dots");
-  dots.textContent = "...";
-  return dots;
+const searchState = {
+  keyword: '',
+  countryCode: '',
+  page: 0,
 };
 
+export function createDots() {
+  const dots = document.createElement('li');
+  dots.className = 'ppl_dots';
+  dots.textContent = '...';
+  dots.setAttribute('aria-hidden', 'true');
+  return dots;
+}
+
 export function createPages(page, currentPage) {
-    const btn = document.createElement("li");
-    btn.textContent = page;
-    btn.classList.add("ppl_page")
-    btn.disabled = page === currentPage;
-    if(page === currentPage) {
-        btn.classList.add("active")
-    }
-    return btn
+  const item = document.createElement('li');
+  item.textContent = page;
+  item.className = 'ppl_page';
+
+  if (page === currentPage) {
+    item.classList.add('active');
+    item.setAttribute('aria-current', 'page');
+  }
+
+  return item;
 }
 
-async function renderPagination(currentPage = 1) {
-    try {
-        const response = await fetch(`${con_API}&page=${currentPage}`);
-        const data = await response.json();
+function renderPagination(pageInfo) {
+  if (!pagination_pages_list) return;
 
+  const last = Math.min(
+    pageInfo?.totalPages || 1,
+    Math.floor(limit / (pageInfo?.size || 20)),
+  );
+  const currentPage = (pageInfo?.number || 0) + 1;
+  const end = Math.min(last, Math.max(paginLimit, currentPage + 2));
+  const start = Math.max(1, end - paginLimit + 1);
 
+  pagination_pages_list.replaceChildren();
 
+  if (start > 1) {
+    pagination_pages_list.append(createPages(1, currentPage));
+    if (start > 2) pagination_pages_list.append(createDots());
+  }
 
-        //Перевірка на те щоб ліміт не міг привищувати максимальну кількість сторінок
-        const last = Math.min(data.page.totalPages, Math.floor(limit/data.page.size));
+  for (let page = start; page <= end; page += 1) {
+    pagination_pages_list.append(createPages(page, currentPage));
+  }
 
-        //Перевіряє чи кінець пагінації не перевіщує кількість сторінок, та шукає його
-        let end = Math.min(last, Math.max(paginLimit, currentPage + 2));
-        //Шукає початковий елемент в пагінації. Якщо кінець змінюється, початок збільшується на 1
-        let start = Math.max(1, end - paginLimit + 1);
-
-        pagination_pages_list.innerHTML = "";
-        
-        if(start > 1) {
-            pagination_pages_list.append(createPages(1, currentPage));
-
-            if(start > 2) {
-                pagination_pages_list.append(createDots());
-            };
-        };
-
-        for(let i = start; i <= end; i++) {
-            pagination_pages_list.append(createPages(i, currentPage));
-        }
-
-        if(end < last) {
-            if(end < last - 1) {
-                pagination_pages_list.append(createDots())
-            }
-            pagination_pages_list.append(createPages(last, currentPage))
-        }
-        console.log(data);
-    } catch (error) {
-        throw new Error(error.status)
-    }
+  if (end < last) {
+    if (end < last - 1) pagination_pages_list.append(createDots());
+    pagination_pages_list.append(createPages(last, currentPage));
+  }
 }
 
-renderPagination()
+export async function loadEvents({ keyword = '', countryCode = '', page = 0 } = {}) {
+  searchState.keyword = keyword;
+  searchState.countryCode = countryCode;
+  searchState.page = page;
+  renderEventLoading();
+
+  try {
+    const params = new URLSearchParams({
+      apikey: import.meta.env.VITE_apikey,
+      size: '20',
+      page: String(page),
+    });
+
+    if (keyword) params.set('keyword', keyword);
+    if (countryCode) params.set('countryCode', countryCode);
+
+    const response = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?${params}`);
+    if (!response.ok) throw new Error(`Ticketmaster request failed (${response.status})`);
+
+    const data = await response.json();
+    renderEvents(data._embedded?.events || []);
+    renderPagination(data.page);
+  } catch (error) {
+    console.error(error);
+    renderEventError();
+  }
+}
+
+pagination_pages_list?.addEventListener('click', event => {
+  const pageItem = event.target.closest('.ppl_page');
+  if (!pageItem) return;
+
+  const page = Number(pageItem.textContent);
+  if (!Number.isInteger(page)) return;
+
+  loadEvents({
+    keyword: searchState.keyword,
+    countryCode: searchState.countryCode,
+    page: page - 1,
+  });
+  window.scrollTo({ top: 387, behavior: 'smooth' });
+});
+
+loadEvents();
 
