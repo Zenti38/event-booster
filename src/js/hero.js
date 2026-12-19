@@ -53,27 +53,29 @@ concertAPI_get()
 
 async function researchDemande(code = "") {
     try {
-        const response = await fetch(`${con_API}&countryCode=${code}`);
+        const value = hero_form_name.value;
+        const response = await fetch(`${con_API}&countryCode=${code}&keyword=${value}`);
 
         const data = await response.json()
-        console.log(data);
+        
+
         return data
     } catch (error) {
         throw new Error(error.status)
     }
 }
 
-async function researchDemande_name(name) {
-    try {
-        const response = await fetch(`${con_API}&keyword=${name}`);
+// async function researchDemande_name(name) {
+//     try {
+//         const response = await fetch(`${con_API}&keyword=${name}`);
 
-    const data = await response.json();
-    console.log(data);
-    return data
-    } catch (error) {
-        throw new Error(error.status);
-    }
-}
+//     const data = await response.json();
+//     console.log(data);
+//     return data
+//     } catch (error) {
+//         throw new Error(error.status);
+//     }
+// }
 
 
 
@@ -127,7 +129,7 @@ hero_form_name.addEventListener("input", throttle(e => {
     };
 
     const value = e.target.value;
-    researchDemande_name(value).then((result) => {
+    researchDemande().then((result) => {
         renderPagination_hero(1,result)
     })
     
