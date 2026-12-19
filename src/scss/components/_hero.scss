@@ -46,7 +46,7 @@ $heroBiiigE_padding-bottom: 290px;
 .hero {
     //phone
     background-image: url("/imgs/phone/x1/hero.webp");
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
 
     padding-top:$heroP-padding-top;
@@ -187,12 +187,9 @@ $heroBiiigE_padding-bottom: 290px;
 
 #hero_form_arrow_bottom {
     position: absolute;
-    top: 50%;
+    top: 21%;
     right: 5%;
-
-    transform: translate(-50%, -50%);
     
-
     transition:rotate 200ms linear;
 }
 
