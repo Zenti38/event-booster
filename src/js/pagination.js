@@ -1,17 +1,17 @@
-const pagination_pages_list = document.querySelector(".pagination_pages_list");
+export const pagination_pages_list = document.querySelector(".pagination_pages_list");
 export const con_API = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${import.meta.env.VITE_apikey}`;
 
-const limit = 1000;
-const paginLimit = 5;
+export const limit = 1000;
+export const paginLimit = 5;
 
-function createDots() {
+export function createDots() {
   const dots = document.createElement("span");
   dots.classList.add("ppl_dots");
   dots.textContent = "...";
   return dots;
 };
 
-function createPages(page, currentPage) {
+export function createPages(page, currentPage) {
     const btn = document.createElement("li");
     btn.textContent = page;
     btn.classList.add("ppl_page")
@@ -66,11 +66,3 @@ async function renderPagination(currentPage = 1) {
 
 renderPagination()
 
-pagination_pages_list.addEventListener("click", (e) => {
-    if(!e.target.classList.contains("ppl_page")) {
-        return
-    }
-
-    let page = e.target.textContent;
-    renderPagination(Number(page))
-})
