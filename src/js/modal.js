@@ -4,6 +4,7 @@ const backdrop = document.querySelector('[data-modal-backdrop]');
 const dialog = backdrop?.querySelector('[data-modal-dialog]');
 const closeButton = dialog?.querySelector('[data-modal-close]');
 const image = dialog?.querySelector('[data-modal-image]');
+const poster = dialog?.querySelector('[data-modal-poster]');
 const title = dialog?.querySelector('[data-modal-title]');
 const ticketList = dialog?.querySelector('[data-modal-tickets]');
 const ticketTemplate = dialog?.querySelector('[data-modal-ticket-template]');
@@ -24,6 +25,7 @@ let previouslyFocusedElement = null;
  * @typedef {object} EventModalData
  * @property {string} [name]
  * @property {string} [imageUrl]
+ * @property {string} [posterUrl]
  * @property {string|string[]} [description]
  * @property {string} [date]
  * @property {string} [time]
@@ -156,6 +158,16 @@ function renderEvent(eventData) {
     image.onerror = () => {
       image.onerror = null;
       image.src = fallbackImage;
+    };
+  }
+
+  const eventPosterUrl = getSafeUrl(eventData.posterUrl) || eventImageUrl || fallbackImage;
+  if (poster) {
+    poster.src = eventPosterUrl;
+    poster.alt = eventName ? `${eventName} event poster` : 'Event poster';
+    poster.onerror = () => {
+      poster.onerror = null;
+      poster.src = fallbackImage;
     };
   }
 

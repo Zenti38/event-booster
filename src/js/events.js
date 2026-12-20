@@ -29,6 +29,29 @@ function getEventImage(event, index) {
   return fallbackImages[index % fallbackImages.length];
 }
 
+function getEventLogo(event, index) {
+  const images = event?.images;
+
+  if (Array.isArray(images)) {
+    const image = images.find(item => item.ratio === '1_1');
+    if (image?.url) return image.url;
+  }
+
+  return getEventImage(event, index);
+}
+
+function getEventPoster(event, index) {
+  const images = event?.images;
+
+  if (Array.isArray(images)) {
+    const image = images.find(item => item.ratio === '2_3')
+      || images.find(item => item.ratio === '1_1');
+    if (image?.url) return image.url;
+  }
+
+  return getEventImage(event, index);
+}
+
 function getVenue(event) {
   return event?._embedded?.venues?.[0];
 }
@@ -45,7 +68,7 @@ function getModalDescription(event) {
   ].filter(Boolean);
 }
 
-function getModalData(event) {
+function getModalData(event, index) {
   const venue = getVenue(event);
   const prices = Array.isArray(event?.priceRanges)
     ? event.priceRanges.map(range => {
@@ -66,7 +89,8 @@ function getModalData(event) {
 
   return {
     name: safeText(event?.name, 'Event'),
-    imageUrl: getEventImage(event, 0),
+    imageUrl: getEventLogo(event, index),
+    posterUrl: getEventPoster(event, index),
     description: getModalDescription(event),
     date: formatDate(event?.dates?.start?.localDate),
     time: event?.dates?.start?.localTime,
@@ -142,7 +166,7 @@ export function renderEvents(events) {
     article.append(imageButton, title, date, place);
     card.append(article);
 
-    imageButton.addEventListener('click', () => openEventModal(getModalData(event)));
+    imageButton.addEventListener('click', () => openEventModal(getModalData(event, index)));
 
     return card;
   }));
