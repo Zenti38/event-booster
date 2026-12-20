@@ -1,4 +1,4 @@
-import {con_API} from "../js/pagination.js";
+import {con_API, renderPagination_hero} from "../js/pagination.js";
 import throttle from 'lodash/throttle';
 
 import countries from "../data/ticketmaster_countries.json"
@@ -15,12 +15,6 @@ const hero_form_select = document.querySelector("#hero_form-select");
 
 const hero_form_arrow_bottom = document.querySelector("#hero_form_arrow_bottom");
 
-async function concertAPI_get() {
-    const response = await fetch(`${con_API}`);
-
-    const data = await response.json();
-    return data
-}
 
 hero_form_country.addEventListener("input", throttle(e => {
     let info = e.target.value.toLowerCase()
@@ -42,22 +36,18 @@ hero_form_select_countries.addEventListener("click", (e) => {
         return
     }
     const id = e.target.id
-    researchDemande(id).then((result) => {
-        renderPagination_hero(1,result)
-    })
+    researchDemande(id)
 })
 
 optionRender(countries, "")
-
-concertAPI_get()
-
-async function researchDemande(code = "") {
+export async function researchDemande(code = "") {
     try {
         const value = hero_form_name.value;
         const response = await fetch(`${con_API}&countryCode=${code}&keyword=${value}`);
 
         const data = await response.json()
         
+        renderPagination_hero(1, data)
 
         return data
     } catch (error) {
@@ -77,40 +67,6 @@ async function researchDemande(code = "") {
 //     }
 // }
 
-
-
-async function renderPagination_hero(currentPage = 1, callback) {
-    
-        //Перевірка на те щоб ліміт не міг привищувати максимальну кількість сторінок
-        const last = Math.min(callback.page.totalPages, Math.floor(limit/callback.page.size));
-
-        //Перевіряє чи кінець пагінації не перевіщує кількість сторінок, та шукає його
-        let end = Math.min(last, Math.max(paginLimit, currentPage + 2));
-        //Шукає початковий елемент в пагінації. Якщо кінець змінюється, початок збільшується на 1
-        let start = Math.max(1, end - paginLimit + 1);
-
-        pagination_pages_list.innerHTML = "";
-        
-        if(start > 1) {
-            pagination_pages_list.append(createPages(1, currentPage));
-
-            if(start > 2) {
-                pagination_pages_list.append(createDots());
-            };
-        };
-
-        for(let i = start; i <= end; i++) {
-            pagination_pages_list.append(createPages(i, currentPage));
-        }
-
-        if(end < last) {
-            if(end < last - 1) {
-                pagination_pages_list.append(createDots())
-            }
-            pagination_pages_list.append(createPages(last, currentPage))
-        }
-        console.log(callback);
-    }
 
 
 //     pagination_pages_list.addEventListener("click", (e) => {

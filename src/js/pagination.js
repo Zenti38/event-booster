@@ -1,3 +1,4 @@
+import {researchDemande} from "../js/hero" 
 export const pagination_pages_list = document.querySelector(".pagination_pages_list");
 export const con_API = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${import.meta.env.VITE_apikey}`;
 
@@ -22,16 +23,10 @@ export function createPages(page, currentPage) {
     return btn
 }
 
-async function renderPagination(currentPage = 1) {
-    try {
-        const response = await fetch(`${con_API}&page=${currentPage}`);
-        const data = await response.json();
-
-
-
-
+export async function renderPagination_hero(currentPage = 1, data) {
+    // console.log(data);
         //Перевірка на те щоб ліміт не міг привищувати максимальну кількість сторінок
-        const last = Math.min(data.page.totalPages, Math.floor(limit/data.page.size));
+        const last = Math.min(data?.page.totalPages, Math.floor(limit/data?.page.size));
 
         //Перевіряє чи кінець пагінації не перевіщує кількість сторінок, та шукає його
         let end = Math.min(last, Math.max(paginLimit, currentPage + 2));
@@ -39,6 +34,10 @@ async function renderPagination(currentPage = 1) {
         let start = Math.max(1, end - paginLimit + 1);
 
         pagination_pages_list.innerHTML = "";
+        
+        if(last <= 1 ) { 
+            return
+        };
         
         if(start > 1) {
             pagination_pages_list.append(createPages(1, currentPage));
@@ -58,22 +57,17 @@ async function renderPagination(currentPage = 1) {
             }
             pagination_pages_list.append(createPages(last, currentPage))
         }
-        console.log(data);
-    } catch (error) {
-        throw new Error(error.status)
     }
-}
-
-renderPagination()
 
 
 
 
-    pagination_pages_list.addEventListener("click", (e) => {
+    pagination_pages_list.addEventListener("click", async (e) => {
     if(!e.target.classList.contains("ppl_page")) {
         return
     }
-
-    let page = e.target.textContent;
-    renderPagination(Number(page, ""))
+    const data = await researchDemande("");
+    console.log(data);
+    let pagius = e.target.textContent;
+    renderPagination_hero(Number(pagius), data)
 })
